@@ -1,21 +1,37 @@
 # LeetCode Tracker
 
-By [Jack Li](https://github.com/jack-li-codes)
+A local practice tracker that schedules your next review and shows how your solve times change. Rate a problem on the web, then check what’s due from an iPhone or home screen widget.
 
-A local coding practice tracker with spaced repetition and an iOS companion. The web app answers two separate questions. **Which problem should I revisit today?** And **am I solving it faster?**
+[Jack Li](https://github.com/jack-li-codes) · TypeScript · Next.js · SQLite · SwiftUI · WidgetKit
 
-[Review scheduler](lib/fsrs.ts) · [Analytics](lib/analytics-core.js) · [Snapshot query](lib/mobile-snapshot.js) · [Swift companion](LeetReminder/LeetReminder) · [Tests](tests)
+<table>
+  <tr>
+    <td width="79%" align="center"><img src="docs/images/dashboard.png" alt="Dashboard with five problems due today, two overdue and 25 upcoming"></td>
+    <td width="21%" align="center"><img src="docs/images/ios.png" alt="LeetReminder showing mock counts, daily reminder and problems ready for review"></td>
+  </tr>
+</table>
 
-## From one review to the next
+*The web demo uses synthetic practice history. The iPhone simulator shows the companion’s separate mock schedule.*
 
-1. Add a problem to the solution tracker and record notes.
-2. Time a review if you want to measure speed. Rate recall as Again, Hard, Good or Easy.
-3. The FSRS library calculates the next due date. SQLite stores the rating, schedule and optional solve time.
-4. Compare your overall median with the most recent 30 timed attempts. Untimed attempts still count toward recall statistics.
+[Run locally](#try-the-web-app) · [iOS setup](#ios-preview) · [Solution tracker](docs/images/solutions.png) · [Tests](tests)
 
-The schedule uses recall ratings independently of the timer. For example, pausing to write a careful explanation can lengthen a solve without reducing the next review interval.
+## A review in two steps
 
-## Design
+| 1. Rate recall | 2. Check progress |
+| --- | --- |
+| [![FSRS review queue with interval previews for four ratings](docs/images/schedule.png)](docs/images/schedule.png) | [![Analytics with median solve times, ratings and one problem’s history](docs/images/analytics.png)](docs/images/analytics.png) |
+| Preview the next interval for each rating, from **Again** to **Easy**. The timer is optional. | Compare the last 30 timed reviews with your overall median, then inspect individual attempts. |
+
+## Engineering decisions
+
+**Separate recall from speed.** A careful explanation takes time even when the solution comes easily. The [review handler](lib/fsrs-review-persistence.js) passes the rating and review timestamp to the FSRS library, then saves the updated card and review record in one SQLite transaction. The [analytics code](lib/analytics-core.js) excludes untimed solves from the median while keeping their ratings.
+
+**Find the latest review, even when a due date moves earlier.** Suppose two reviews in the same second schedule January 12 and then January 8. Choosing the largest due date would return January 12. The [snapshot query](lib/mobile-snapshot.js) ranks each problem’s reviews by timestamp and breaks ties by review ID. Cards without history keep their stored due date.
+
+**Keep the phone useful offline.** The [snapshot endpoint](app/api/mobile/snapshot/route.ts) sends IDs, titles and dates. Notes stay on the computer. The [Swift app](LeetReminder/LeetReminder/ReminderDashboardViewModel.swift) keeps the last successful snapshot if a refresh fails and shares counts with the [widget](LeetReminder/LeetReminderWidget/LeetReminderWidget.swift) through an App Group.
+
+<details>
+<summary>Architecture diagram</summary>
 
 ```mermaid
 flowchart LR
@@ -28,9 +44,7 @@ flowchart LR
     Phone --> Widget[WidgetKit]
 ```
 
-**Choosing the right due date.** A second review can move a problem's due date earlier. Selecting the largest due date would keep the wrong schedule. The [snapshot query](lib/mobile-snapshot.js) ranks reviews per problem by review timestamp and breaks ties by review ID. A card with no history keeps its own due date.
-
-**Keeping reminders available.** The [iOS view model](LeetReminder/LeetReminder/ReminderDashboardViewModel.swift) keeps the last successful snapshot when a refresh fails. The app shares counts with the widget using an App Group. The mobile endpoint omits notes and solution details.
+</details>
 
 ## Try the web app
 
