@@ -5,7 +5,18 @@ const databasePath = path.join(process.cwd(), "data", "leet-tracker.db");
 
 export const db = new Database(databasePath);
 
-db.pragma("journal_mode = WAL");
+// Concurrent first opens can return SQLITE_BUSY before the busy timeout applies.
+for (let attempt = 0; ; attempt++) {
+  try {
+    db.pragma("journal_mode = WAL");
+    break;
+  } catch (error) {
+    if (!(error instanceof Database.SqliteError) || error.code !== "SQLITE_BUSY" || attempt >= 6) {
+      throw error;
+    }
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10 * 2 ** attempt);
+  }
+}
 db.pragma("foreign_keys = ON");
 
 // Serialize schema checks and updates across parallel Next.js workers.
