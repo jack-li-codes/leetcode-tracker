@@ -1,0 +1,552 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #202124;
+  background: #f7f7f7;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 64px;
+  padding: 0 32px;
+  color: white;
+  background: #111;
+  border-bottom: 5px solid #d9a900;
+}
+
+.site-title {
+  margin-right: 40px;
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 4px;
+}
+
+.site-header nav a {
+  padding: 20px 12px;
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header nav a:hover,
+.site-header nav a:focus-visible {
+  color: #ffd54f;
+  text-decoration: underline;
+}
+
+main {
+  width: min(1100px, calc(100% - 32px));
+  margin: 40px auto;
+}
+
+.dashboard {
+  width: min(1280px, calc(100% - 64px));
+  margin-top: 56px;
+}
+
+.page-heading {
+  margin-bottom: 38px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #222;
+}
+
+.page-heading h1 {
+  margin-bottom: 4px;
+  font-size: 2rem;
+}
+
+.page-heading p {
+  margin: 0;
+  color: #555;
+}
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 42px;
+}
+
+.dashboard-tile {
+  position: relative;
+  display: grid;
+  min-height: 410px;
+  padding: 24px;
+  color: #050505;
+  background: #f6c945;
+  border: 1px solid #b9911c;
+  border-radius: 3px;
+  text-decoration: none;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 18%);
+}
+
+.dashboard-tile:hover,
+.dashboard-tile:focus-visible {
+  background: #ffd65c;
+  outline: 3px solid #111;
+  outline-offset: 2px;
+}
+
+.tile-label {
+  align-self: start;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.tile-icon {
+  align-self: center;
+  justify-self: center;
+  width: 130px;
+  height: 130px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tile-metrics {
+  align-self: end;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 2px solid #111;
+}
+
+.tile-metrics div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 6px 0;
+}
+
+.tile-metrics dt {
+  font-weight: 700;
+}
+
+.tile-metrics dd {
+  margin: 0;
+  font-weight: 900;
+  text-align: right;
+}
+
+.placeholder-page {
+  padding: 32px;
+  border: 1px solid #ddd;
+  background: white;
+}
+
+section {
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+}
+
+h1,
+h2 {
+  margin-top: 0;
+}
+
+.problem-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.notes-field,
+.form-actions {
+  grid-column: 1 / -1;
+}
+
+.form-actions,
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+button {
+  padding: 8px 12px;
+  border: 1px solid #999;
+  border-radius: 4px;
+  background: #f2f2f2;
+  cursor: pointer;
+}
+
+a {
+  color: #0759b8;
+}
+
+.error {
+  padding: 10px;
+  color: #8b1a1a;
+  background: #fff0f0;
+  border: 1px solid #e4b8b8;
+  border-radius: 4px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  vertical-align: top;
+}
+
+.notes {
+  max-width: 300px;
+  white-space: pre-wrap;
+}
+
+.row-actions {
+  flex-wrap: wrap;
+  white-space: nowrap;
+}
+
+.review-active {
+  color: #365b20;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.undo-button {
+  border-color: #9b6b10;
+  background: #fff8df;
+}
+
+.schedule-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #222;
+}
+
+.schedule-summary div {
+  display: grid;
+  gap: 5px;
+  padding: 18px;
+  background: #f6c945;
+  text-align: center;
+}
+
+.schedule-summary strong {
+  font-size: 1.8rem;
+}
+
+.schedule-summary span {
+  font-weight: 700;
+}
+
+.review-queue {
+  display: grid;
+  gap: 18px;
+}
+
+.review-card {
+  padding: 20px;
+  border: 1px solid #bbb;
+  border-left: 7px solid #d9a900;
+  background: #fff;
+}
+
+.review-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.review-card h3 {
+  margin: 3px 0;
+  font-size: 1.3rem;
+}
+
+.review-card p {
+  margin: 0;
+  color: #555;
+}
+
+.problem-number {
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.review-details {
+  display: flex;
+  gap: 32px;
+  margin: 20px 0;
+}
+
+.review-details div {
+  display: grid;
+  gap: 3px;
+}
+
+.review-details dt {
+  color: #555;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.review-details dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.rating-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.rating-grid button {
+  display: grid;
+  width: 100%;
+  gap: 4px;
+  padding: 12px;
+  border-color: #555;
+  background: #f6c945;
+}
+
+.rating-grid button:hover,
+.rating-grid button:focus-visible {
+  background: #ffd65c;
+  outline: 2px solid #111;
+}
+
+.rating-grid button span {
+  font-size: 0.85rem;
+}
+
+.rating-grid button small {
+  color: #4d3c08;
+  font-size: 0.75rem;
+}
+
+.rating-grid button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.review-timer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.elapsed-time {
+  display: grid;
+  gap: 2px;
+}
+
+.elapsed-time strong {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-complete {
+  color: #365b20;
+  font-weight: 700;
+}
+
+.timer-hint,
+.page-intro {
+  color: #555;
+}
+
+.analytics-summary,
+.rating-summary {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  padding: 0;
+  overflow: hidden;
+  background: #222;
+}
+
+.analytics-summary div,
+.rating-summary div {
+  display: grid;
+  gap: 5px;
+  padding: 18px 12px;
+  background: #f6c945;
+  text-align: center;
+}
+
+.analytics-summary strong,
+.rating-summary strong {
+  font-size: 1.5rem;
+}
+
+.rating-summary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.problem-history-list {
+  display: grid;
+  gap: 28px;
+}
+
+.problem-history {
+  padding-top: 20px;
+  border-top: 3px solid #d9a900;
+}
+
+.problem-history:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.history-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.history-heading h3 {
+  margin: 0;
+}
+
+.time-trend {
+  margin: 10px 0;
+  color: #555;
+  font-variant-numeric: tabular-nums;
+}
+
+.upcoming-schedule {
+  display: grid;
+  gap: 18px;
+}
+
+.upcoming-group h3 {
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #d9a900;
+}
+
+.upcoming-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.upcoming-group li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 7px 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.upcoming-group time {
+  color: #555;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    align-items: flex-start;
+    padding: 16px;
+    flex-direction: column;
+  }
+
+  .site-title {
+    margin: 0 0 10px;
+  }
+
+  .site-header nav a {
+    padding: 6px 8px 6px 0;
+  }
+
+  .dashboard {
+    width: min(100% - 32px, 1280px);
+    margin-top: 32px;
+  }
+
+  .tile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .problem-form {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .review-card-heading,
+  .review-details {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .rating-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analytics-summary,
+  .rating-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .history-heading {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
